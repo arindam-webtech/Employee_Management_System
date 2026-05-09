@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EMS Dashboard</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header class="toolbar app-header">
+        <h1>Employee Dashboard</h1>
+        <button id="logoutBtn" class="danger">Logout</button>
+      </header>
+
+      <main>
+        <div class="toolbar main-toolbar">
+          <div class="toolbar-search">
+            <input
+              id="searchInput"
+              type="text"
+              placeholder="Search by name, email, or department"
+            />
+          </div>
+          <div class="toolbar-actions">
+            <button type="button" id="searchBtn">Search</button>
+            <button type="button" id="resetBtn" class="secondary">Reset</button>
+            <button type="button" id="addEmployeeBtn" class="success">+ Add Employee</button>
+          </div>
+        </div>
+
+        <section class="card">
+          <p id="message" class="message" aria-live="polite"></p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Phone</th>
+                  <th>Department</th>
+                  <th>Role</th>
+                  <th>Salary</th>
+                  <th>Hire Date</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="employeeTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="employeeModal" class="modal hidden" aria-hidden="true">
+      <div class="modal-overlay"></div>
+      <section class="modal-content" role="dialog" aria-modal="true" aria-labelledby="employeeModalTitle">
+        <h2 id="employeeModalTitle">Add Employee</h2>
+        <form id="employeeForm" class="grid-form">
+          <input id="first_name" name="first_name" placeholder="First Name" required />
+          <input id="last_name" name="last_name" placeholder="Last Name" required />
+          <input id="email" name="email" type="email" placeholder="Email" required />
+          <input id="phone" name="phone" placeholder="Phone" />
+          <input id="department" name="department" placeholder="Department" required />
+          <input id="role" name="role" placeholder="Role" required />
+          <input id="salary" name="salary" type="number" min="0" step="0.01" placeholder="Salary" required />
+          <input id="hire_date" name="hire_date" type="date" required />
+          <div class="form-actions">
+            <button type="submit">Save</button>
+            <button type="button" id="cancelEmployeeBtn" class="secondary">Cancel</button>
+          </div>
+        </form>
+      </section>
+    </div>
+
+    <script src="dashboard.js"></script>
+  </body>
+</html>

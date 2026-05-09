@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EMS Login</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container auth-container">
+      <h1>Employee Management System</h1>
+      <form id="loginForm" class="card">
+        <h2>Login</h2>
+        <label for="username">Username</label>
+        <input id="username" name="username" type="text" required />
+
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" required />
+
+        <button type="submit">Sign In</button>
+        <p id="message" class="message" aria-live="polite"></p>
+      </form>
+    </div>
+
+    <script src="login.js"></script>
+  </body>
+</html>
